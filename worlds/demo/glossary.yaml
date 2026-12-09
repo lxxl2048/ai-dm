@@ -1,0 +1,5 @@
+terms:
+  - {en: Mistharbor, zh: 雾港, ref: mistharbor, kind: place, misheard: [五港, 雾岗]}
+  - {en: Drowned Hall, zh: 沉殿, ref: drowned-hall, kind: place, misheard: [陈殿, 沉淀]}
+  - {en: Keeper Wen, zh: 温婆, ref: keeper-wen, kind: person, misheard: [瘟婆, 文婆]}
+  - {en: copper, zh: 铜板, kind: slang, meaning: 雾港的钱}

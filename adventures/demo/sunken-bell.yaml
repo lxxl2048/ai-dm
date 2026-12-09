@@ -1,0 +1,112 @@
+id: sunken-bell
+world: demo
+title: {zh: 沉钟, en: The Sunken Bell}
+premise: >
+  雾港旧灯塔的钟三天前自己沉进了海里，从那以后雾一天比一天浓。
+  守夜人温婆请主角把钟找回来。线索指向盐沼边的苇村，和村口那口通到沼底沉殿的井。
+rule_pack: dnd5e
+level: 1-2
+start: lighthouse
+regions: {harbor: 1, marsh: 1, underwater: 2}
+
+places:   # 冒险自带的地点，叠到世界地图上
+  - {id: bell-crypt, name: {zh: 钟窖, en: The Bell Crypt}, region: underwater,
+     summary: 沉殿最深处存钟的石窖，墙上挂满了各地沉下来的钟}
+routes:   # 公开的路；灯塔顶敲钟架那条是秘密，只写在节点 exits 里
+  - {from: drowned-hall, to: bell-crypt, days: 1, how: 顺着水下的台阶一直往下走}
+
+clocks:
+  - id: fog
+    max: 3
+    desc: 雾的浓度。进了沉殿以后每过一天 +1。满 3：雾港彻底看不见路，钟再也挂不回去
+    tick: {per_day: 1, after: a-dive}
+  - id: forget
+    max: 3
+    desc: 主角在沉殿里忘掉的东西。沉殿里的感知豁免失败 +1。满 3：主角忘了自己的名字
+
+nodes:
+
+  - id: lighthouse
+    name: 旧灯塔（雾港·码头区）
+    location: old-lighthouse
+    region: harbor
+    scene:
+      - 塔顶空荡荡的钟架在风里吱呀响，钟绳断口湿漉漉的
+      - 温婆裹着毯子坐在楼梯上，说她每天夜里都听见水下有钟声
+    npcs:
+      - {ref: keeper-wen}
+      - {id: gull-boy, name: 海鸥仔, desc: 在码头卖消息的小孩, wants: 2 枚铜板,
+         knows: [三天前夜里有条没点灯的船往北去了]}
+    clues:
+      - {id: c-rope, text: 钟绳断口缠着几根盐沼才有的红苇草, points_to: village}
+      - {id: c-wen, text: 温婆说苇村的人也听见了水下的钟声, points_to: village}
+      - {id: c-gull, text: 海鸥仔看见没点灯的船往苇村方向去了, points_to: village}
+      - {id: c-chart, text: 灯塔里的旧海图在盐沼底下画了一座殿, points_to: hall}
+    checks:
+      - {what: 看出钟绳是被割断的还是自己断的, skill: investigation, dc: 12,
+         success: 是自己断的，断口像被水泡烂了几百年, fail: 看不出来}
+    exits:
+      - {to: village, how: 沿海堤往北走两天, days: 2}
+      - {to: hall, how: 在塔顶对着空钟架敲三下（秘密的路）, days: 0}
+
+  - id: village
+    name: 苇村（盐沼边）
+    location: reed-village
+    region: marsh
+    scene:
+      - 苇草比人高，村子安静得只听得见水声
+      - 村口那口井往外冒着凉气
+    npcs:
+      - {id: old-fisher, name: 老渔夫, desc: 腿脚不好、嘴很碎, knows: [井底有台阶]}
+    clues:
+      - {id: c-fisher, text: 老渔夫说井底有台阶，往下走就是沉殿, points_to: hall}
+      - {id: c-well, text: 井沿上有新鲜的拖痕，像有什么重东西被拖下去了, points_to: hall}
+      - {id: c-song, text: 村里孩子唱的童谣：钟睡在殿的最底下, points_to: crypt}
+    exits:
+      - {to: hall, how: 顺着村口的井爬下去, days: 0}
+      - {to: lighthouse, how: 沿海堤走回雾港, days: 2}
+
+  - id: hall
+    name: 沉殿
+    location: drowned-hall
+    region: underwater
+    scene:
+      - 水没过头顶，却能呼吸；柱子上刻满了被抹掉的名字
+    npcs:
+      - {id: nameless, name: 无名者, desc: 一个已经忘了自己是谁的人, knows: [最底下有钟在响]}
+    clues:
+      - {id: c-bubbles, text: 水里一串气泡一直往下冒, points_to: crypt}
+      - {id: c-nameless, text: 无名者指着脚下说钟在最底下, points_to: crypt}
+    checks:
+      - {what: 抵抗沉殿的遗忘（每到一个新场景）, skill: wisdom-save, dc: 12, success: 没事, fail: forget +1}
+    exits:
+      - {to: crypt, how: 顺着水下台阶往下走, days: 1}
+      - {to: village, how: 顺着井爬回苇村, days: 0}
+
+  - id: crypt
+    name: 钟窖
+    location: bell-crypt
+    region: underwater
+    scene:
+      - 墙上挂满了各地沉下来的钟，最中间那口是灯塔的
+    clues:
+      - {id: c-bell, text: 灯塔的钟上刻着一行字：响够一百年就回家}
+    exits:
+      - {to: hall, how: 顺着台阶往上走, days: 1}
+
+anchors:
+  - {id: a-fog, at: village, event: 雾从海上漫进苇村，村里人纷纷关门}
+  - {id: a-dive, at: hall, event: 主角耳边响起钟声，雾港的雾开始一天比一天浓}
+  - id: a-toll
+    at: crypt
+    trigger: {clock: fog, gte: 2}   # 不管主角在哪都会发生
+    event: 沉钟自己响了一声，整个雾港都听见了
+  - id: a-echo
+    at: lighthouse
+    trigger: {at_node: lighthouse, after: a-toll}
+    event: 回到灯塔时，空钟架上挂满了湿淋淋的水草
+
+endings:
+  - {id: e-ring, xp: 300, desc: 把钟挂回灯塔，雾散了}
+  - {id: e-keep, xp: 150, desc: 把钟留在沉殿，雾港学会了在雾里过日子}
+  - {id: e-forget, xp: 0, desc: 主角忘了自己的名字，成了沉殿里又一个无名者}

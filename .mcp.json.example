@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ai-dm": {
+      "command": "python",
+      "args": ["engine/server.py"],
+      "env": {
+        "PYTHONIOENCODING": "utf-8",
+        "AI_DM_CONTENT": ""
+      }
+    }
+  }
+}

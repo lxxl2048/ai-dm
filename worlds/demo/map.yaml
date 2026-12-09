@@ -1,0 +1,6 @@
+# 世界地图。城里的路（located_in 指向 city/ward）和 gate_to 引擎会自动连，不用写。
+start: mistharbor
+
+routes:
+  - {from: mistharbor, to: reed-village, days: 2, how: 沿海堤往北走}
+  # far-isle 故意不连：测试「地图上没路」，也演示 DM 用 place_add 补路

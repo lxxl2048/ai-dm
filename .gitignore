@@ -1,0 +1,7 @@
+# 存档和本机配置不进仓库
+saves/
+playtests/
+.mcp.json
+__pycache__/
+*.pyc
+.venv/

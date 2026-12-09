@@ -1,0 +1,10 @@
+entries:
+
+  - id: keeper-wen
+    name: {zh: 温婆, en: Keeper Wen}
+    kind: person
+    summary: 旧灯塔的守夜人，耳朵不好，却总说自己听得见水下的钟。
+    relations:
+      - {to: old-lighthouse, kind: lives_in}
+    sources: [原创]
+    confidence: high

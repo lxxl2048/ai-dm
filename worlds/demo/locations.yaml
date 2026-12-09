@@ -1,0 +1,56 @@
+# 原创示例：雾港和它周围。
+entries:
+
+  - id: mistharbor
+    name: {zh: 雾港, en: Mistharbor}
+    aliases: [雾城]
+    kind: city
+    summary: 终年起雾的港口城，雾里的钟声能把人领到不该去的地方。
+    hooks:
+      - 灯塔的钟沉了，雾一天比一天浓
+      - 码头上有人高价收「听过钟声的人」
+    sources: [原创]
+    confidence: high
+
+  - id: harbor-ward
+    name: {zh: 码头区, en: Harbor Ward}
+    kind: ward
+    summary: 渔船、仓库和小酒馆挤在一起的城区，雾最浓。
+    relations:
+      - {to: mistharbor, kind: located_in}
+    sources: [原创]
+    confidence: high
+
+  - id: old-lighthouse
+    name: {zh: 旧灯塔, en: The Old Lighthouse}
+    kind: landmark
+    summary: 码头尽头的石头灯塔，塔顶挂钟的架子现在空着。
+    relations:
+      - {to: harbor-ward, kind: located_in}
+    sources: [原创]
+    confidence: high
+
+  - id: reed-village
+    name: {zh: 苇村, en: Reed Village}
+    kind: town
+    summary: 盐沼边上的小村子，村口有口井，据说一直通到沼底。
+    relations:
+      - {to: drowned-hall, kind: gate_to}
+    sources: [原创]
+    confidence: high
+
+  - id: drowned-hall
+    name: {zh: 沉殿, en: The Drowned Hall}
+    kind: realm
+    summary: 盐沼底下一座淹在水里的大殿，能呼吸，但待久了会忘事。
+    secrets:
+      - 沉殿是谁建的，没人知道
+    sources: [原创]
+    confidence: high
+
+  - id: far-isle
+    name: {zh: 远岛, en: Far Isle}
+    kind: town
+    summary: 海图边上的一个小岛，还没有船去过。地图上故意没连路，留给 DM 用 place_add 补。
+    sources: [原创]
+    confidence: high
